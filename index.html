@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titan Markets LLC — Precision. Strategy. Performance.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & ROOT ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #000000;
+      --bg-2:      #080808;
+      --bg-3:      #111111;
+      --bg-card:   rgba(255,255,255,0.03);
+      --bg-glass:  rgba(0,0,0,0.85);
+      --accent:    #ffffff;
+      --accent-dim:#aaaaaa;
+      --muted:     #555555;
+      --border:    rgba(255,255,255,0.08);
+      --border-hi: rgba(255,255,255,0.22);
+      --shadow:    0 0 60px rgba(255,255,255,0.04);
+      --font-sans: 'Inter', sans-serif;
+      --font-head: 'Orbitron', sans-serif;
+      --ease:      cubic-bezier(0.65,0,0.35,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--accent);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    #cursor {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #fff; mix-blend-mode: difference;
+      transform: translate(-50%,-50%);
+      transition: width 0.3s, height 0.3s;
+    }
+    #cursor-ring {
+      position: fixed; z-index: 9998; pointer-events: none;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      transform: translate(-50%,-50%);
+      transition: transform 0.22s var(--ease), width 0.4s, height 0.4s;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: #000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+      transition: opacity 0.7s var(--ease), visibility 0.7s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .loader-emblem {
+      width: 72px; height: 72px;
+      background: url('assets/logo.png') center/cover no-repeat;
+      
+      animation: loader-pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes loader-pulse { 0%,100%{opacity:0.5;transform:scale(0.96)} 50%{opacity:1;transform:scale(1)} }
+    .loader-wordmark {
+      font-family: var(--font-head);
+      font-size: 1.1rem; font-weight: 900;
+      letter-spacing: 0.25em; color: #fff;
+    }
+    .loader-bar { width: 200px; height: 1px; background: rgba(255,255,255,0.1); }
+    .loader-fill { height: 100%; width: 0%; background: #fff; transition: width 0.05s linear; }
+    .loader-sub { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; }
+
+    /* ── TICKER ── */
+    #ticker-strip {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+      height: 48px;
+      background: rgba(0,0,0,0.97);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #ticker-strip .tradingview-widget-container,
+    #ticker-strip .tradingview-widget-container__widget { height: 48px !important; }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 48px; left: 0; right: 0; z-index: 1000;
+      height: 68px; padding: 0 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s, border-bottom 0.4s;
+    }
+    #nav.scrolled {
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; cursor: none;
+    }
+    .nav-emblem {
+      width: 30px; height: 30px;
+      background: url('assets/logo.png') center/cover no-repeat;
+      
+      transition: filter 0.3s, transform 0.4s;
+    }
+    .nav-brand:hover .nav-emblem {  transform: scale(1.08); }
+    .nav-wordmark {
+      font-family: var(--font-head);
+      font-size: 0.85rem; font-weight: 900;
+      letter-spacing: 0.16em; color: #fff;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.73rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; cursor: none; position: relative; padding-bottom: 3px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: #fff;
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta {
+      padding: 9px 22px; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 2px; color: #fff; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; cursor: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-cta:hover { background: #fff; color: #000; }
+
+    /* ── PARTICLES ── */
+    #particle-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3;
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding-top: 116px; /* ticker 48 + nav 68 */
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .hero-inner {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0;
+      position: relative; z-index: 2;
+      max-width: 860px; padding: 0 48px;
+    }
+
+    /* Logo above */
+    .hero-emblem-wrap {
+      position: relative; margin-bottom: 40px;
+    }
+    .hero-emblem {
+      width: 140px; height: 140px;
+      background: url('assets/logo.png') center/cover no-repeat;
+      
+      animation: emblem-float 6s ease-in-out infinite;
+    }
+    @keyframes emblem-float {
+      0%,100% { transform: translateY(0px);  }
+      50%      { transform: translateY(-10px);  }
+    }
+    .hero-emblem-glow {
+      position: absolute; inset: -20px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      animation: glow-pulse 6s ease-in-out infinite;
+    }
+    @keyframes glow-pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em;
+      color: var(--accent-dim); text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: dot-pulse 2s infinite; }
+    @keyframes dot-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5.5vw, 4.8rem);
+      font-weight: 900; line-height: 1.04; letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .hero-tagline {
+      font-family: var(--font-head);
+      font-size: clamp(0.7rem, 1.5vw, 1rem);
+      font-weight: 400; letter-spacing: 0.35em;
+      color: var(--muted); text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-size: 1rem; color: var(--accent-dim); line-height: 1.8;
+      max-width: 560px; margin: 0 auto 44px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn-primary {
+      padding: 13px 30px; border-radius: 2px;
+      background: #fff; color: #000;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; border: 1px solid #fff;
+      cursor: none; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .btn-primary:hover { background: transparent; color: #fff; box-shadow: 0 0 30px rgba(255,255,255,0.12); }
+    .btn-secondary {
+      padding: 13px 30px; border-radius: 2px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: none; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-secondary:hover { border-color: #fff; color: #fff; }
+
+    /* ── STATS ROW ── */
+    .hero-stats {
+      display: flex; gap: 0;
+      margin-top: 72px; padding-top: 48px;
+      border-top: 1px solid var(--border);
+      max-width: 900px; width: 100%;
+      position: relative; z-index: 2;
+    }
+    .stat-item {
+      flex: 1; text-align: center; padding: 0 32px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900;
+      color: #fff; display: block; line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.18em; text-transform: uppercase; margin-top: 8px;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0.25; animation: si-float 3s ease-in-out infinite;
+    }
+    @keyframes si-float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-7px)} }
+    .scroll-indicator span { font-size: 0.6rem; letter-spacing: 0.28em; color: var(--muted); text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, #fff, transparent); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px; margin: 0 56px;
+      background: linear-gradient(to right, transparent, var(--border-hi), transparent);
+    }
+
+    /* ── SECTION BASE ── */
+    .section { padding: 120px 56px; max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+    .section-label {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::before { content:''; display:block; width:28px; height:1px; background:var(--accent-dim); }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 900; line-height: 1.08; margin-bottom: 18px;
+    }
+    .section-sub { font-size: 0.95rem; color: var(--accent-dim); line-height: 1.8; max-width: 540px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start; margin-top: 64px;
+    }
+    .about-metrics {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+    }
+    .about-metric {
+      background: var(--bg); padding: 36px 28px; text-align: center;
+      transition: background 0.3s;
+    }
+    .about-metric:hover { background: var(--bg-card); }
+    .about-metric-num {
+      font-family: var(--font-head);
+      font-size: 1.9rem; font-weight: 900; color: #fff; display: block; line-height: 1;
+    }
+    .about-metric-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 8px; }
+    .about-content { display: flex; flex-direction: column; gap: 24px; }
+    .about-text { font-size: 0.92rem; color: var(--accent-dim); line-height: 1.85; }
+    .pillar {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 20px 22px; border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .pillar:hover { border-color: rgba(255,255,255,0.2); transform: translateX(5px); }
+    .pillar-marker {
+      width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: var(--font-head); font-size: 0.6rem; font-weight: 700;
+      color: var(--accent-dim); letter-spacing: 0.05em;
+    }
+    .pillar-text h4 { font-size: 0.85rem; font-weight: 600; color: #fff; margin-bottom: 5px; }
+    .pillar-text p { font-size: 0.78rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); margin-top: 64px;
+    }
+    .service-card {
+      background: var(--bg); padding: 44px 36px;
+      position: relative; overflow: hidden;
+      transition: background 0.4s;
+      cursor: none;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: #fff; transform: scaleX(0);
+      transform-origin: left; transition: transform 0.5s var(--ease);
+    }
+    .service-card:hover { background: var(--bg-card); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-num {
+      font-family: var(--font-head); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; color: var(--muted); margin-bottom: 28px;
+      display: block;
+    }
+    .service-title {
+      font-family: var(--font-head); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.1em; margin-bottom: 14px; color: #fff;
+    }
+    .service-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+    .service-features { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .service-features li {
+      font-size: 0.77rem; color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .service-features li::before {
+      content: ''; width: 12px; height: 1px; background: rgba(255,255,255,0.3); flex-shrink: 0;
+    }
+
+    /* ── MARKETS ── */
+    #markets { background: var(--bg); }
+    .markets-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 56px;
+    }
+    .market-card {
+      background: var(--bg); display: flex; flex-direction: column;
+      transition: background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .market-card:hover { background: var(--bg-card); }
+    .market-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: #fff; transform: scaleX(0);
+      transform-origin: left; transition: transform 0.5s var(--ease);
+    }
+    .market-card:hover::before { transform: scaleX(1); }
+    .market-card-header {
+      padding: 20px 24px 0;
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .market-card-name {
+      font-family: var(--font-head); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; color: #fff;
+    }
+    .market-card-session {
+      font-size: 0.62rem; letter-spacing: 0.16em; color: var(--muted);
+      text-transform: uppercase;
+    }
+    .market-card-widget { flex: 1; }
+    @media (max-width: 960px) {
+      .markets-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .markets-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); position: relative; overflow: hidden; }
+    #contact::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+    }
+    .contact-wrap { max-width: 720px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .contact-cta-title { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; line-height: 1.08; margin-bottom: 18px; }
+    .contact-cta-sub { font-size: 0.95rem; color: var(--accent-dim); line-height: 1.8; margin-bottom: 40px; }
+    .contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .contact-form {
+      margin-top: 72px; padding: 48px; border: 1px solid var(--border);
+      background: var(--bg-card); text-align: left;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-field { display: flex; flex-direction: column; gap: 8px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .form-input, .form-textarea {
+      background: transparent; border: none; border-bottom: 1px solid var(--border);
+      padding: 10px 0; color: #fff; font-family: var(--font-sans); font-size: 0.88rem;
+      outline: none; transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus { border-bottom-color: #fff; }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      margin-top: 28px; width: 100%; padding: 15px;
+      background: #fff; color: #000; border: 1px solid #fff;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; cursor: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .form-submit:hover { background: transparent; color: #fff; }
+
+    /* ── FOOTER ── */
+    #footer { border-top: 1px solid var(--border); padding: 56px 56px 36px; background: var(--bg); }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .footer-emblem {
+      width: 28px; height: 28px;
+      background: url('assets/logo.png') center/cover no-repeat;
+      
+    }
+    .footer-brand-name { font-family: var(--font-head); font-size: 0.82rem; font-weight: 900; letter-spacing: 0.16em; color: #fff; }
+    .footer-tagline { font-size: 0.78rem; color: var(--muted); line-height: 1.75; max-width: 240px; font-style: italic; letter-spacing: 0.05em; }
+    .footer-col-title { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; cursor: none; transition: color 0.3s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .footer-copy { font-size: 0.7rem; color: var(--muted); }
+    .footer-disclaimer { font-size: 0.63rem; color: rgba(85,85,85,0.7); max-width: 560px; text-align: right; line-height: 1.6; }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(36px); }
+    .reveal.in { opacity: 1; transform: translateY(0); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); }
+    .reveal-left.in { opacity: 1; transform: translateX(0); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .reveal-right { opacity: 0; transform: translateX(50px); }
+    .reveal-right.in { opacity: 1; transform: translateX(0); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .stagger > * { opacity: 0; transform: translateY(26px); }
+    .stagger.in > * { opacity: 1; transform: translateY(0); }
+    .stagger.in > *:nth-child(1) { transition: opacity 0.6s 0.00s var(--ease), transform 0.6s 0.00s var(--ease); }
+    .stagger.in > *:nth-child(2) { transition: opacity 0.6s 0.09s var(--ease), transform 0.6s 0.09s var(--ease); }
+    .stagger.in > *:nth-child(3) { transition: opacity 0.6s 0.18s var(--ease), transform 0.6s 0.18s var(--ease); }
+    .stagger.in > *:nth-child(4) { transition: opacity 0.6s 0.27s var(--ease), transform 0.6s 0.27s var(--ease); }
+    .stagger.in > *:nth-child(5) { transition: opacity 0.6s 0.36s var(--ease), transform 0.6s 0.36s var(--ease); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      #nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero-inner { padding: 0 24px; }
+      .hero-stats { gap: 0; flex-wrap: wrap; }
+      .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; }
+      .section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+      .footer-disclaimer { text-align: left; }
+      .divider { margin: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo-wrap">
+    <div class="loader-emblem"></div>
+    <div class="loader-wordmark">TITAN MARKETS</div>
+  </div>
+  <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+  <div class="loader-sub">Initializing Systems</div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ── TICKER (top, full width, all prices visible) ── -->
+<div id="ticker-strip">
+  <div class="tradingview-widget-container" style="height:48px;">
+    <div class="tradingview-widget-container__widget" style="height:48px;"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+        {"proName":"FOREXCOM:NSXUSD","title":"NAS 100"},
+        {"description":"Gold","proName":"TVC:GOLD"},
+        {"description":"EUR/USD","proName":"FX:EURUSD"},
+        {"description":"GBP/USD","proName":"FX:GBPUSD"},
+        {"description":"USD/JPY","proName":"FX:USDJPY"},
+        {"description":"XAU/USD","proName":"OANDA:XAUUSD"},
+        {"description":"Crude Oil","proName":"TVC:USOIL"},
+        {"description":"DXY","proName":"TVC:DXY"},
+        {"description":"BTC","proName":"BITSTAMP:BTCUSD"}
+      ],
+      "showSymbolLogo": false,
+      "isTransparent": true,
+      "displayMode": "regular",
+      "colorTheme": "dark",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="nav-brand" href="#home">
+    <div class="nav-emblem"></div>
+    <span class="nav-wordmark">TITAN MARKETS LLC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#markets" class="nav-link">Markets</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get Started</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="home">
+
+  <div class="hero-inner">
+    <!-- Logo above -->
+    <div class="hero-emblem-wrap">
+      <div class="hero-emblem-glow"></div>
+      <div class="hero-emblem"></div>
+    </div>
+
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Proprietary Trading Firm
+    </div>
+
+    <h1 class="hero-title">TITAN MARKETS LLC</h1>
+    <p class="hero-tagline">Precision &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Performance</p>
+
+    <p class="hero-sub">
+      An elite proprietary trading firm delivering institutional-grade analytics, advanced risk management, and multi-asset market intelligence to serious traders worldwide.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#services">
+        Our Services
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn-secondary" href="#contact">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats stagger">
+    <div class="stat-item">
+      <span class="stat-num" data-target="24/5">24/5</span>
+      <span class="stat-label">Market Coverage</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="1000">0+</span>
+      <span class="stat-label">Clients Worldwide</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="7">0+</span>
+      <span class="stat-label">Asset Classes</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="68">0%</span>
+      <span class="stat-label">Strategy Win Rate</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════ -->
+<section id="about">
+  <div class="section">
+    <div class="section-label reveal">Who We Are</div>
+    <h2 class="section-title reveal">Built for the<br>Modern Trader</h2>
+    <p class="section-sub reveal">Titan Markets LLC operates at the intersection of quantitative research and disciplined discretionary trading.</p>
+
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-metrics">
+          <div class="about-metric">
+            <span class="about-metric-num">24/5</span>
+            <div class="about-metric-label">Market Coverage</div>
+          </div>
+          <div class="about-metric">
+            <span class="about-metric-num">1,000+</span>
+            <div class="about-metric-label">Clients</div>
+          </div>
+          <div class="about-metric">
+            <span class="about-metric-num">7+</span>
+            <div class="about-metric-label">Asset Classes</div>
+          </div>
+          <div class="about-metric">
+            <span class="about-metric-num">100%</span>
+            <div class="about-metric-label">Transparent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content reveal-right">
+        <p class="about-text">
+          Titan Markets LLC was founded on a single principle: serious traders deserve serious tools. We provide an institutional-grade infrastructure for analysing, executing, and monitoring multi-asset strategies across every major global session.
+        </p>
+        <p class="about-text">
+          From Forex and Gold to major Indices, our platform gives traders the edge they need — real-time risk monitoring, quantitative analytics, and a disciplined framework refined across thousands of live trades.
+        </p>
+
+        <div class="stagger">
+          <div class="pillar">
+            <div class="pillar-marker">01</div>
+            <div class="pillar-text">
+              <h4>Real-Time Execution</h4>
+              <p>Ultra-low latency order routing with automated session and signal filters built for live market conditions.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-marker">02</div>
+            <div class="pillar-text">
+              <h4>Institutional Risk Controls</h4>
+              <p>Multi-layer risk management — daily loss limits, drawdown kill-switches, and live portfolio exposure monitoring.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-marker">03</div>
+            <div class="pillar-text">
+              <h4>Analytics-Driven Edge</h4>
+              <p>Custom dashboards tracking Sharpe, Sortino, and Calmar ratios with strategy-level attribution in real time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+<section id="services">
+  <div class="section">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal">Institutional-Grade<br>Programs</h2>
+    <p class="section-sub reveal">From evaluation to live analytics — we have a solution for every caliber of trader.</p>
+
+    <div class="services-grid stagger">
+
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-title">Trader Evaluation</div>
+        <p class="service-desc">Prove your edge through our rigorous evaluation process. Consistent performance earns access to our full suite of institutional tools and analytics.</p>
+        <ul class="service-features">
+          <li>Structured two-phase challenge</li>
+          <li>Real-time progress dashboard</li>
+          <li>All major instruments available</li>
+          <li>News trading permitted</li>
+          <li>Dedicated analyst support</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-title">Algo &amp; Bot Trading</div>
+        <p class="service-desc">Deploy automated strategies via our TradingView-integrated webhook system with full Interactive Brokers connectivity.</p>
+        <ul class="service-features">
+          <li>TradingView Pine Script alerts</li>
+          <li>IB Gateway integration</li>
+          <li>MACD + Bollinger Band strategies</li>
+          <li>Session-aware signal filters</li>
+          <li>Risk-managed position sizing</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-title">Risk Management</div>
+        <p class="service-desc">Our proprietary risk engine monitors every position in real time — protecting capital and maximising trader longevity across all sessions.</p>
+        <ul class="service-features">
+          <li>1% risk-per-trade enforcement</li>
+          <li>2% daily loss auto-lockout</li>
+          <li>5% drawdown kill-switch</li>
+          <li>Live exposure heatmaps</li>
+          <li>Correlation risk detection</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <div class="service-title">Strategy Analytics</div>
+        <p class="service-desc">Deep-dive into every trade with our custom analytics platform — Sharpe, Sortino, win rate, risk/reward, and more at your fingertips.</p>
+        <ul class="service-features">
+          <li>Sharpe &amp; Sortino ratios</li>
+          <li>Strategy attribution by symbol</li>
+          <li>Drawdown analysis &amp; equity curves</li>
+          <li>Session performance breakdown</li>
+          <li>Exportable trade reports</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <div class="service-title">Multi-Asset Coverage</div>
+        <p class="service-desc">Trade across FX, metals, indices, and commodities — all with unified risk monitoring and analytics across every major global session.</p>
+        <ul class="service-features">
+          <li>Forex majors &amp; crosses</li>
+          <li>Gold (XAU/USD) &amp; Silver</li>
+          <li>S&amp;P 500, NASDAQ, DOW</li>
+          <li>Crude Oil &amp; Commodities</li>
+          <li>London, New York &amp; Asia sessions</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <div class="service-title">Market Intelligence</div>
+        <p class="service-desc">Receive institutional-level research, session briefings, and macro context to stay ahead of market-moving events before they occur.</p>
+        <ul class="service-features">
+          <li>Daily session briefings</li>
+          <li>Economic calendar integration</li>
+          <li>Macro correlation analysis</li>
+          <li>Volatility regime detection</li>
+          <li>Sector &amp; asset-class flows</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     LIVE MARKETS
+══════════════════════════════════════════ -->
+<section id="markets">
+  <div class="section">
+    <div class="section-label reveal">Live Markets</div>
+    <h2 class="section-title reveal">Real-Time<br>Market Data</h2>
+    <p class="section-sub reveal">Live price action across every instrument we actively cover — updated tick by tick.</p>
+
+    <div class="markets-grid stagger">
+
+      <!-- S&P 500 -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">S&amp;P 500</span>
+          <span class="market-card-session">US Index &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"FOREXCOM:SPXUSD","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- NASDAQ 100 -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">NASDAQ 100</span>
+          <span class="market-card-session">US Index &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"FOREXCOM:NSXUSD","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gold -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">Gold</span>
+          <span class="market-card-session">XAU / USD &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"OANDA:XAUUSD","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- EUR/USD -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">EUR / USD</span>
+          <span class="market-card-session">Forex &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"FX:EURUSD","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- GBP/USD -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">GBP / USD</span>
+          <span class="market-card-session">Forex &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"FX:GBPUSD","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crude Oil -->
+      <div class="market-card">
+        <div class="market-card-header">
+          <span class="market-card-name">Crude Oil</span>
+          <span class="market-card-session">WTI / USD &nbsp;·&nbsp; 5m</span>
+        </div>
+        <div class="market-card-widget">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {"symbol":"TVC:USOIL","interval":"5","width":"100%","height":260,"locale":"en","style":"1","colorTheme":"dark","isTransparent":true,"hide_top_toolbar":true,"hide_side_toolbar":true,"hide_legend":true,"hide_volume":true,"allow_symbol_change":false,"save_image":false,"calendar":false}
+            </script>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section">
+    <div class="contact-wrap">
+      <div class="section-label reveal" style="justify-content:center;">Get In Touch</div>
+      <h2 class="contact-cta-title reveal">Ready to Trade<br>with Precision?</h2>
+      <p class="contact-cta-sub reveal">
+        Join over 1,000 traders worldwide who rely on Titan Markets LLC for institutional-grade analytics, risk management, and market intelligence.
+      </p>
+      <div class="contact-btns reveal">
+        <a class="btn-primary" href="mailto:contact@titanmarketsllc.com">
+          Apply Now
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn-secondary" href="mailto:contact@titanmarketsllc.com">Schedule a Call</a>
+      </div>
+
+      <div class="contact-form reveal">
+        <div style="margin-bottom:32px;">
+          <div style="font-family:var(--font-head);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;color:#fff;margin-bottom:6px;">Send a Message</div>
+          <div style="font-size:0.78rem;color:var(--muted);">We respond within 24 hours on business days.</div>
+        </div>
+        <form onsubmit="handleForm(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" placeholder="John" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" placeholder="Doe" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Experience Level</label>
+              <input class="form-input" type="text" placeholder="e.g. 3 years, FX + Gold" />
+            </div>
+            <div class="form-field full">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" placeholder="Tell us about your trading background and what you're looking for..."></textarea>
+            </div>
+          </div>
+          <button class="form-submit" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-row">
+        <div class="footer-emblem"></div>
+        <span class="footer-brand-name">TITAN MARKETS LLC</span>
+      </div>
+      <p class="footer-tagline">Precision. Strategy. Performance.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#markets">Markets</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Trading</div>
+      <ul class="footer-links">
+        <li><a href="#markets">Live Markets</a></li>
+        <li><a href="#services">Algo Trading</a></li>
+        <li><a href="#services">Risk Management</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:contact@titanmarketsllc.com">contact@titanmarketsllc.com</a></li>
+        <li><a href="#contact">Apply Now</a></li>
+        <li><a href="#contact">Schedule a Call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Titan Markets LLC. All rights reserved.</div>
+    <div class="footer-disclaimer">Trading involves substantial risk of loss and is not suitable for all investors. Past performance is not indicative of future results. Titan Markets LLC is a proprietary trading services firm — we do not provide capital or act as a retail broker.</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── LOADER ──
+(function () {
+  const fill = document.getElementById('loader-fill');
+  const loader = document.getElementById('loader');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 16;
+    if (p >= 100) {
+      p = 100; fill.style.width = '100%'; clearInterval(iv);
+      setTimeout(() => { loader.classList.add('hidden'); initReveal(); }, 400);
+    } else { fill.style.width = p + '%'; }
+  }, 55);
+})();
+
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.11; ry += (my - ry) * 0.11;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ── PARTICLES ──
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  for (let i = 0; i < 70; i++) pts.push({
+    x: Math.random() * 1920, y: Math.random() * 1080,
+    vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+    r: Math.random() * 1.2 + .3, a: Math.random() * .4 + .1
+  });
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${p.a})`; ctx.fill();
+    });
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 110) {
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = `rgba(255,255,255,${(1 - d / 110) * 0.06})`;
+          ctx.lineWidth = .5; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+  // Active link
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.count);
+  const duration = 1600;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = Math.floor(target * eased);
+    if (el.dataset.count === '1000') el.textContent = val.toLocaleString() + '+';
+    else if (el.dataset.count === '7') el.textContent = val + '+';
+    else if (el.dataset.count === '68') el.textContent = val + '%';
+    else el.textContent = val;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ── INTERSECTION REVEAL ──
+function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => io.observe(el));
+
+  // Stats counter
+  const statsIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-count]').forEach(animateCounter);
+        statsIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsRow = document.querySelector('.hero-stats');
+  if (statsRow) statsIO.observe(statsRow);
+}
+
+// ── FORM ──
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Sending...'; btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Message Sent';
+    btn.style.background = '#fff'; btn.style.color = '#000';
+    setTimeout(() => {
+      btn.textContent = 'Submit'; btn.style.background = '';
+      btn.style.color = ''; btn.disabled = false; e.target.reset();
+    }, 3000);
+  }, 1200);
+}
+</script>
+</body>
+</html>
