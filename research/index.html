@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://*.link.com https://link.com; connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://*.link.com https://link.com; img-src 'self' data: https://*.stripe.com; base-uri 'none'; form-action 'self'">
+<title>Research and analytics | Titan Markets LLC</title>
+<meta name="description" content="Explore Titan Market Intelligence, institutional research terms and custom consulting engagements.">
+<link rel="stylesheet" href="/research/market.css">
+<link rel="icon" href="/research/emblem.png">
+<script defer src="/research/market.js"></script>
+</head>
+<body>
+<header><div class="frame"><a class="identity" href="/"><span class="brand" aria-hidden="true"></span>TITAN MARKETS</a><a class="contact" href="mailto:contact@thetitanmarketsllc.com?subject=Research%20services">Contact us <span aria-hidden="true">↗</span></a></div></header>
+<main>
+<section id="catalog" aria-labelledby="research-heading">
+<div class="lead"><div class="kicker">TITAN MARKETS LLC</div><h1 id="research-heading">Research &amp; analytics</h1></div>
+<div class="layout">
+<fieldset><legend>Choose a service</legend><label><input type="radio" name="service" value="intelligence" data-name="Market Intelligence" data-desc="Macroeconomic research and market insights focused on the events that move asset prices." data-amount="8000" checked><span>Market Intelligence</span><b>$80</b></label>
+<label><input type="radio" name="service" value="coverage" data-name="Multi-Asset Coverage" data-desc="Research across currencies, metals, equity indices, commodities and global markets." data-amount="10000" ><span>Multi-Asset Coverage</span><b>$100</b></label>
+<label><input type="radio" name="service" value="strategy" data-name="Strategy Analytics" data-desc="Review trade performance, risk-adjusted returns and drawdowns by strategy." data-amount="15000" ><span>Strategy Analytics</span><b>$150</b></label>
+<label><input type="radio" name="service" value="risk" data-name="Risk Management" data-desc="Assess portfolio exposure, position sizing and risk management practices." data-amount="20000" ><span>Risk Management</span><b>$200</b></label>
+<label><input type="radio" name="service" value="evaluation" data-name="Trader Evaluation" data-desc="A structured review of trading performance and risk discipline. No funded accounts or performance payouts." data-amount="25000" ><span>Trader Evaluation</span><b>$250</b></label>
+<label><input type="radio" name="service" value="automation" data-name="Algo &amp; Bot Trading" data-desc="Technical support for trading software and automated workflows. Titan does not execute trades for customers." data-amount="50000" ><span>Algo &amp; Bot Trading</span><b>$500</b></label>
+<a href="#engagements" class="referral">Institutional research &amp; custom requests ↓</a></fieldset>
+<article class="spotlight">
+<div class="label">TITAN MARKETS</div>
+<h2 id="offer-name">Market Intelligence</h2>
+<p id="description">Macroeconomic research and market insights focused on the events that move asset prices.</p>
+<div class="price"><strong id="offer-price">$80</strong> USD <span>One-time payment</span></div>
+<div class="actions">
+<button id="pay" class="cta" type="button" hidden>Continue to payment<span aria-hidden="true">→</span></button>
+<a id="contact" class="cta" href="mailto:contact@thetitanmarketsllc.com?subject=Market%20Intelligence%20inquiry">Inquire about this service <span aria-hidden="true">↗</span></a>
+<p id="caption" aria-live="polite">Contact Titan for ordering and delivery details.</p>
+</div></article></div>
+<noscript>For service inquiries, email contact@thetitanmarketsllc.com.</noscript>
+<div class="engagements" id="engagements"><div>
+<div class="label">BY INQUIRY</div>
+<h2>Institutional research</h2>
+<p>Cross-asset analysis, quantitative research and publications for approved clients. Choose a term to discuss access and scope.</p>
+<div class="terms">
+<a href="mailto:contact@thetitanmarketsllc.com?subject=Institutional%20Research%20-%2030%20days"><span>30 days</span><strong>$2,500</strong><span aria-hidden="true">↗</span></a>
+<a href="mailto:contact@thetitanmarketsllc.com?subject=Institutional%20Research%20-%2090%20days"><span>90 days</span><strong>$7,000</strong><span aria-hidden="true">↗</span></a>
+<a href="mailto:contact@thetitanmarketsllc.com?subject=Institutional%20Research%20-%20180%20days"><span>180 days</span><strong>$13,500</strong><span aria-hidden="true">↗</span></a>
+<a href="mailto:contact@thetitanmarketsllc.com?subject=Institutional%20Research%20-%20Annual"><span>Annual</span><strong>$20,000</strong><span aria-hidden="true">↗</span></a></div>
+</div><div><div class="label">BY INQUIRY</div><h3>Custom consulting</h3><p>Discuss a research question, industry study or quantitative model with the team.</p>
+<div class="terms"><a href="mailto:contact@thetitanmarketsllc.com?subject=Custom%20Institutional%20Research%20Engagement"><span>Request a consultation</span><strong>$5,000</strong><span aria-hidden="true">↗</span></a></div>
+<small>Prices in USD. Inquiries open your email app. No charge is made.</small>
+</div></div>
+</section>
+<section id="payment" hidden aria-labelledby="pay-heading">
+<div class="top"><button id="back">← Research services</button><span>Secure payment with Stripe</span></div>
+<h1 id="pay-heading" tabindex="-1">Review order</h1>
+<p id="pay-amount" class="amount"></p>
+<div id="loading" role="status">Loading secure payment form…</div>
+<div id="checkout"></div>
+<div id="fault" hidden role="alert"><p>We couldn’t confirm the payment form. Check your order before trying again.</p><button class="cta" data-refresh>Check payment status</button></div>
+</section>
+<section id="outcome" hidden aria-live="polite">
+<div class="label" id="order-name">TITAN MARKETS</div>
+<h1 id="result" tabindex="-1">Checking payment</h1>
+<p id="summary"></p><button class="cta" data-refresh>Check payment status</button>
+<a id="return" href="/research/">Browse services</a><a href="mailto:contact@thetitanmarketsllc.com?subject=Titan%20Markets%20order">Contact Titan about this order ↗</a>
+</section>
+</main>
+<footer><div class="frame"><span>© 2026 Titan Markets LLC</span><a href="mailto:contact@thetitanmarketsllc.com">contact@thetitanmarketsllc.com</a><a href="/">Back to Titan Markets</a></div></footer>
+</body></html>

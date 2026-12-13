@@ -1,0 +1,471 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #10243a;
+  --muted: #536375;
+  --gold: #94672e;
+  --line: #d7dce0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+a,
+button {
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+a:hover,
+button:hover {
+  color: var(--gold);
+}
+:is(a, button):focus-visible {
+  outline: 3px solid #bc904b;
+  outline-offset: 4px;
+}
+.frame,
+main {
+  width: min(1120px, 89%);
+  margin-inline: auto;
+}
+.frame,
+.identity,
+.price,
+.terms a,
+.top,
+.cta {
+  display: flex;
+  align-items: center;
+}
+.frame,
+.top,
+.cta {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header .frame {
+  height: 82px;
+}
+.identity {
+  gap: 12px;
+  font:
+    700 17px Georgia,
+    serif;
+  letter-spacing: 2.1px;
+}
+.brand {
+  height: 48px;
+  aspect-ratio: 183/220;
+  background: currentColor;
+  --image: url('/research/emblem.png') 47.76% 34.15%/209.84% auto no-repeat;
+  -webkit-mask: var(--image), var(--image);
+  mask: var(--image), var(--image);
+}
+.contact,
+.top {
+  font-size: 14px;
+}
+.contact span {
+  margin-left: 6px;
+  color: var(--gold);
+}
+main {
+  flex: 1;
+  padding: 50px 0 68px;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 54px/1.07 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.kicker,
+.label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 13px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: clamp(42px, 6vw, 83px);
+  margin-top: 34px;
+}
+.spotlight {
+  padding: clamp(28px, 3.5vw, 48px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #10243a url('/research/waves.svg') center 66% / 100% auto
+    no-repeat;
+  overflow: hidden;
+}
+.spotlight .label,
+.spotlight em {
+  color: #e2bf86;
+}
+.spotlight h2 {
+  font-size: clamp(42px, 4.4vw, 61px);
+  margin: 7px 0;
+}
+p {
+  margin: 12px 0 21px;
+  color: var(--muted);
+}
+.spotlight p {
+  color: #dae2ec;
+  max-width: 390px;
+}
+.price {
+  gap: 9px;
+  font-size: 13px;
+  color: #d1dce9;
+  align-items: baseline;
+}
+.price strong {
+  font:
+    normal 38px Georgia,
+    serif;
+  color: white;
+}
+.price span {
+  border-left: 1px solid #ffffff56;
+  padding-left: 12px;
+  margin-left: 4px;
+}
+.actions {
+  margin-top: auto;
+  padding-top: 116px;
+}
+.cta {
+  background: var(--ink);
+  color: white;
+  border-radius: 7px;
+  font-weight: 600;
+  padding: 15px 20px;
+}
+.spotlight .cta {
+  background: #fbfaf6;
+  color: #13243a;
+  width: 100%;
+}
+.spotlight .cta:hover {
+  background: #ffebc9;
+}
+#caption {
+  font-size: 13px;
+  margin: 12px auto 0;
+  text-align: center;
+  color: #d2deea;
+}
+.engagements {
+  align-self: center;
+}
+.engagements h2 {
+  font-size: 35px;
+}
+.engagements p {
+  font-size: 15px;
+  margin: 10px 0 17px;
+}
+.terms {
+  border-top: 1px solid var(--line);
+}
+.terms a {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  gap: 18px;
+}
+.terms strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.terms a span:last-child {
+  color: var(--gold);
+}
+.terms a:hover {
+  background: #f9f8f5;
+}
+h3 {
+  font-size: 27px;
+  margin-top: 29px;
+}
+small {
+  display: block;
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+footer .frame {
+  gap: 14px;
+  min-height: 76px;
+}
+#payment {
+  width: min(100%, 1050px);
+  margin: auto;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 26px;
+}
+#pay-heading,
+#result {
+  font-size: clamp(32px, 4vw, 48px);
+  outline: none;
+}
+#loading,
+#fault,
+#outcome {
+  text-align: center;
+  max-width: 565px;
+  margin: 72px auto;
+}
+#outcome .cta,
+#fault .cta {
+  margin: 26px auto;
+}
+#outcome a {
+  text-decoration: underline;
+}
+@media (max-width: 880px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .spotlight {
+    background-position: center 64%;
+  }
+  .frame,
+  main {
+    width: min(90%, 580px);
+  }
+  .actions {
+    padding-top: 126px;
+  }
+  footer .frame {
+    flex-wrap: wrap;
+    padding-block: 22px;
+  }
+}
+@media (max-width: 580px) {
+  .identity {
+    font-size: 13px;
+    letter-spacing: 1.1px;
+    gap: 8px;
+  }
+  .brand {
+    height: 36px;
+  }
+  .contact,
+  .top {
+    font-size: 12px;
+  }
+  header .frame {
+    height: 64px;
+  }
+  main {
+    padding: 32px 0 40px;
+  }
+  h1 {
+    font-size: 38px;
+  }
+  .layout {
+    margin-top: 23px;
+  }
+  .spotlight {
+    padding: 26px 22px;
+    background-position: center 72%;
+  }
+  .spotlight h2 {
+    font-size: 40px;
+  }
+  .price {
+    font-size: 12px;
+  }
+  .price strong {
+    font-size: 31px;
+  }
+  .actions {
+    padding-top: 96px;
+  }
+  .cta {
+    font-size: 14px;
+    padding: 15px;
+  }
+  .engagements h2 {
+    font-size: 31px;
+  }
+  .terms a {
+    gap: 10px;
+    font-size: 14px;
+  }
+  footer .frame {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spotlight p {
+    font-size: 15px;
+  }
+  #caption {
+    font-size: 12px;
+  }
+}
+fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+legend {
+  font:
+    normal 30px/1.14 Georgia,
+    serif;
+  padding: 0 0 18px;
+  letter-spacing: -0.025em;
+}
+fieldset label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--line);
+  margin-bottom: 9px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 17px 18px;
+  font-size: 16px;
+}
+fieldset label:hover {
+  border-color: #92a2b0;
+}
+fieldset label:has(:checked) {
+  border-color: var(--ink);
+  background: #f2f6f8;
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+fieldset b {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 600;
+}
+input[type='radio'] {
+  accent-color: var(--ink);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex: none;
+}
+.referral {
+  font-size: 14px;
+  color: #805d2e;
+  display: inline-block;
+  padding: 10px 0;
+}
+.spotlight {
+  background-position: center calc(100% - 112px);
+  padding: clamp(26px, 3vw, 42px);
+}
+.spotlight h2 {
+  font-size: clamp(40px, 4vw, 56px);
+  color: #fff;
+  text-wrap: balance;
+}
+.spotlight .label {
+  margin-bottom: 9px;
+}
+.spotlight p {
+  font-size: 15px;
+}
+.actions {
+  padding-top: 135px;
+}
+.engagements {
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: clamp(42px, 6vw, 83px);
+}
+.engagements h3 {
+  font-size: 35px;
+  margin: 0;
+}
+#outcome #order-name {
+  overflow-wrap: anywhere;
+}
+#outcome #return {
+  margin: 28px auto 18px;
+  display: block;
+  text-decoration: underline;
+}
+@media (max-width: 880px) {
+  .engagements {
+    grid-template-columns: 1fr;
+  }
+  .layout {
+    gap: 20px;
+  }
+  fieldset label {
+    padding: 13px 14px;
+  }
+  .spotlight {
+    background-position: center calc(100% - 96px);
+  }
+}
+@media (max-width: 580px) {
+  .engagements {
+    margin-top: 35px;
+    padding-top: 32px;
+  }
+  .engagements h3 {
+    font-size: 31px;
+  }
+  .actions {
+    padding-top: 90px;
+  }
+  .spotlight h2 {
+    font-size: 39px;
+  }
+  .spotlight {
+    background-position: center calc(100% - 104px);
+  }
+  fieldset label {
+    font-size: 14px;
+    gap: 10px;
+  }
+}

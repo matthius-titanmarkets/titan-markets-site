@@ -595,6 +595,12 @@
     }
 
     /* ───────────────────────── Responsive ───────────────────────── */
+    @media (min-width: 861px) and (max-width: 1160px) {
+      #nav { padding-inline: 20px; gap: 12px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { letter-spacing: .1em; }
+      .nav-cta { padding-inline: 12px; }
+    }
     @media (max-width: 1080px) {
       .tools-grid { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: 1fr 1fr; }
@@ -654,6 +660,7 @@
   <ul class="nav-links">
     <li><a href="#about" class="nav-link">About</a></li>
     <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+    <li><a href="/research/" class="nav-link">Research</a></li>
     <li><a href="#markets" class="nav-link">Markets</a></li>
     <li><a href="#tools" class="nav-link">Tools</a></li>
     <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -670,6 +677,7 @@
 <div id="mobile-menu" aria-hidden="true">
   <a href="#about">About</a>
   <a href="#capabilities">Capabilities</a>
+  <a href="/research/">Research</a>
   <a href="#markets">Markets</a>
   <a href="#tools">Tools</a>
   <a href="#contact">Contact</a>
@@ -815,7 +823,7 @@
       <div class="service-card">
         <span class="service-num">No. 01</span>
         <div class="service-title">Trader Evaluation</div>
-        <p class="service-desc">Prove your edge through our rigorous evaluation process. Consistent performance earns access to our full suite of institutional tools and analytics.</p>
+        <p class="service-desc">Review trading performance and risk discipline with an analyst. This evaluation offers no funded accounts or performance payouts.</p>
         <ul class="service-features">
           <li>Structured two-phase challenge</li>
           <li>Real-time progress dashboard</li>
@@ -823,12 +831,13 @@
           <li>News trading permitted</li>
           <li>Dedicated analyst support</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=evaluation">View service · $250 ↗</a>
       </div>
 
       <div class="service-card">
         <span class="service-num">No. 02</span>
         <div class="service-title">Algo &amp; Bot Trading</div>
-        <p class="service-desc">Deploy automated strategies via our TradingView-integrated webhook system with full Interactive Brokers connectivity.</p>
+        <p class="service-desc">Explore automation tools and integration support for your own systems. Titan does not execute trades for customers.</p>
         <ul class="service-features">
           <li>TradingView Pine Script alerts</li>
           <li>IB Gateway integration</li>
@@ -836,6 +845,7 @@
           <li>Session-aware signal filters</li>
           <li>Risk-managed position sizing</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=automation">View service · $500 ↗</a>
       </div>
 
       <div class="service-card">
@@ -849,6 +859,7 @@
           <li>Live exposure heatmaps</li>
           <li>Correlation risk detection</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=coverage">View service · $100 ↗</a>
       </div>
 
       <div class="service-card">
@@ -862,12 +873,13 @@
           <li>Session performance breakdown</li>
           <li>Exportable trade reports</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=risk">View service · $200 ↗</a>
       </div>
 
       <div class="service-card">
         <span class="service-num">No. 05</span>
         <div class="service-title">Multi-Asset Coverage</div>
-        <p class="service-desc">Trade across FX, metals, indices, and commodities — all with unified risk monitoring and analytics across every major global session.</p>
+        <p class="service-desc">Compare research on currencies, metals, indices and commodities across the major trading sessions.</p>
         <ul class="service-features">
           <li>Forex majors &amp; crosses</li>
           <li>Gold (XAU/USD) &amp; Silver</li>
@@ -875,6 +887,7 @@
           <li>Crude Oil &amp; Commodities</li>
           <li>London, New York &amp; Asia sessions</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=strategy">View service · $150 ↗</a>
       </div>
 
       <div class="service-card">
@@ -888,6 +901,7 @@
           <li>Volatility regime detection</li>
           <li>Sector &amp; asset-class flows</li>
         </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/research/?service=intelligence">View service · $80 ↗</a>
       </div>
     </div>
   </div>
@@ -1155,6 +1169,7 @@
       <ul class="footer-links">
         <li><a href="#about">About Us</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="/research/">Research services</a></li>
         <li><a href="#markets">Live Markets</a></li>
       </ul>
     </div>
