@@ -46,14 +46,20 @@ async function select(option) {
   el('contact').href =
     'mailto:contact@thetitanmarketsllc.com?subject=' +
     encodeURIComponent(name + ' inquiry');
-  el('contact').hidden = false;
-  el('pay').hidden = true;
-  el('caption').textContent =
-    'Contact Titan for ordering and delivery details.';
+  const pay = el('pay');
+  el('contact').hidden = true;
+  pay.onclick = null;
+  pay.disabled = true;
+  pay.firstChild.textContent = 'Checking price…';
+  pay.hidden = false;
+  el('caption').textContent = 'Confirming availability with Stripe…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(endpoint(option, 'offer'), {
       cache: 'no-store',
       credentials: 'same-origin',
+      signal: controller.signal,
     });
     if (!response.ok) return;
     const order = await response.json();
@@ -67,9 +73,7 @@ async function select(option) {
     if (confirmed && url.searchParams.get('order') === 'check')
       return outcome(order.status);
     if (!confirmed && !['review', 'open'].includes(order.status)) return;
-    el('contact').hidden = true;
-    el('pay').hidden = false;
-    el('pay').firstChild.textContent = confirmed
+    pay.firstChild.textContent = confirmed
       ? 'View payment status'
       : order.status === 'open'
         ? 'Resume payment'
@@ -77,10 +81,19 @@ async function select(option) {
     el('caption').textContent = confirmed
       ? 'Existing order in this browser'
       : 'Secure payment on this page with Stripe';
-    el('pay').onclick = () =>
+    pay.onclick = () =>
       confirmed ? outcome(order.status) : openPayment(option);
+    pay.disabled = false;
   } catch {
-    /* Contact remains available when the catalog cannot be verified. */
+    // An offline or timed-out lookup uses the same inquiry fallback.
+  } finally {
+    clearTimeout(timer);
+    if (stamp === lastRequest && pay.disabled && el('outcome').hidden) {
+      pay.hidden = true;
+      el('contact').hidden = false;
+      el('caption').textContent =
+        'Contact Titan for ordering and delivery details.';
+    }
   }
 }
 function loadStripe() {
